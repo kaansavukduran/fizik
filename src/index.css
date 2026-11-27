@@ -1,0 +1,615 @@
+:root {
+  /* Paper & Ink Palette — Kareli Fizik Defteri × Çizgi Roman × Neon Lab */
+  --paper: #fbf7ee;
+  --paper-alt: #f3ecd8;
+  --paper-card: #ffffff;
+  --ink: #18181b;
+  --ink-muted: #4b5563;
+  --ink-soft: #64748b;
+
+  /* Vibrant Comic Accents */
+  --cobalt: #2563eb;
+  --cobalt-dark: #1d4ed8;
+  --cobalt-soft: #dbeafe;
+  --crimson: #e11d48;
+  --crimson-soft: #ffe4e6;
+  --gold: #facc15;
+  --gold-dark: #ca8a04;
+  --gold-soft: #fef9c3;
+  --emerald: #059669;
+  --emerald-soft: #d1fae5;
+  --tangerine: #ea580c;
+  --tangerine-soft: #ffedd5;
+  --cyan: #0284c7;
+  --cyan-soft: #e0f2fe;
+  --chalkboard: #162338;
+  --chalkboard-light: #223452;
+
+  /* Comic Borders & Shadows */
+  --border-w: 2.5px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --shadow-sm: 3px 3px 0px var(--ink);
+  --shadow-md: 5px 5px 0px var(--ink);
+  --shadow-lg: 8px 8px 0px var(--ink);
+
+  /* Typography */
+  --font-display: 'Fredoka', 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Authentic Physics Graph Notebook Paper Surface */
+body {
+  background-image:
+    linear-gradient(to right, rgba(37, 99, 235, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.085) 1px, transparent 1px),
+    linear-gradient(to right, rgba(37, 99, 235, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+  background-attachment: fixed;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Core Comic Panel */
+.comic-panel {
+  background: var(--paper-card);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+
+.comic-panel-warm {
+  background: #fffdf7;
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+
+.comic-panel-dark {
+  background: var(--chalkboard);
+  color: #f8fafc;
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+
+/* Tactile Comic Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.12s ease, background-color 0.15s ease;
+  user-select: none;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--paper-card);
+}
+
+.btn:hover:not(:disabled) {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 4.5px 4.5px 0px var(--ink);
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--ink);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--ink);
+}
+.btn-primary:hover:not(:disabled) {
+  background: #fde047;
+}
+
+.btn-cobalt {
+  background: var(--cobalt);
+  color: #ffffff;
+}
+.btn-cobalt:hover:not(:disabled) {
+  background: var(--cobalt-dark);
+}
+
+.btn-crimson {
+  background: var(--crimson);
+  color: #ffffff;
+}
+.btn-crimson:hover:not(:disabled) {
+  background: #be123c;
+}
+
+.btn-emerald {
+  background: var(--emerald);
+  color: #ffffff;
+}
+.btn-emerald:hover:not(:disabled) {
+  background: #047857;
+}
+
+.btn-dark {
+  background: var(--chalkboard);
+  color: #f8fafc;
+}
+
+.btn-sm {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.875rem;
+  box-shadow: 2px 2px 0px var(--ink);
+}
+
+.btn-lg {
+  padding: 0.9rem 1.8rem;
+  font-size: 1.15rem;
+  box-shadow: var(--shadow-md);
+}
+
+/* Badges & Tags */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.78rem;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper-alt);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.tag-gold { background: var(--gold); }
+.tag-cobalt { background: var(--cobalt-soft); color: #1e3a8a; }
+.tag-crimson { background: var(--crimson-soft); color: #9f1239; }
+.tag-emerald { background: var(--emerald-soft); color: #065f46; }
+.tag-tangerine { background: var(--tangerine-soft); color: #9a3412; }
+.tag-dark { background: var(--chalkboard); color: #f8fafc; }
+
+/* Formula Callout Box */
+.formula-box {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  background: var(--chalkboard);
+  color: #fef08a;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 3px 3px 0px var(--ink);
+  font-size: 1.05rem;
+}
+
+/* Top Navigation Shell */
+.top-hud {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(251, 247, 238, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 3px solid var(--ink);
+  padding: 0.6rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.top-hud-left,
+.top-hud-right {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--ink);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.brand-bolt {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--gold);
+  border: 2.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--crimson);
+}
+
+/* Page Container */
+.page-shell {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+  flex: 1;
+}
+
+/* Custom Range Slider (Physics Lab Controls) */
+input[type='range'].physics-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  background: var(--paper-alt);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].physics-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+input[type='range'].physics-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type='range'].physics-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer;
+}
+
+/* Text Input */
+.comic-input {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.6rem 0.9rem;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  outline: none;
+}
+
+.comic-input:focus {
+  background: #fefce8;
+}
+
+/* Progress & HP Bars */
+.bar-track {
+  width: 100%;
+  height: 18px;
+  background: #e2e8f0;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bar-fill {
+  height: 100%;
+  transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  border-right: 2px solid var(--ink);
+}
+
+/* Interactive Canvas Frame */
+.canvas-frame {
+  width: 100%;
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  background: #ffffff;
+  overflow: hidden;
+  position: relative;
+}
+
+.canvas-frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+}
+
+/* Speech Bubble */
+.speech-box {
+  background: #ffffff;
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: 1.15rem 1.35rem;
+  position: relative;
+}
+
+.speaker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  position: absolute;
+  top: -18px;
+  left: 18px;
+  padding: 0.25rem 0.85rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* Diegetic UI Glitches — 4th Wall Physics Breakdowns! */
+@keyframes floatGravity {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-9px) rotate(-1.6deg); }
+}
+
+@keyframes slideFriction {
+  0%, 100% { transform: translateX(0px) skewX(0deg); }
+  35% { transform: translateX(10px) skewX(-4deg); }
+  70% { transform: translateX(-8px) skewX(3deg); }
+}
+
+@keyframes thermalShiver {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-2px, 1px); }
+  50% { transform: translate(2px, -1px); }
+  75% { transform: translate(-1px, -1px); }
+}
+
+@keyframes staticZap {
+  0%, 92%, 100% { filter: none; }
+  94% { filter: drop-shadow(0 0 8px #facc15) contrast(1.25); transform: translateX(2px); }
+  96% { filter: drop-shadow(0 0 10px #38bdf8) contrast(1.3); transform: translateX(-2px); }
+}
+
+@keyframes comicShake {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  15% { transform: translate(-6px, 3px) rotate(-1deg); }
+  30% { transform: translate(6px, -4px) rotate(1deg); }
+  45% { transform: translate(-5px, -2px) rotate(-0.8deg); }
+  60% { transform: translate(4px, 3px) rotate(0.8deg); }
+  75% { transform: translate(-3px, 1px) rotate(0); }
+}
+
+@keyframes comicPop {
+  0% { transform: scale(0.4) rotate(-8deg); opacity: 0; }
+  60% { transform: scale(1.12) rotate(3deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+}
+
+@keyframes puppetIdle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes puppetTalk {
+  0%, 100% { transform: translateY(0px) scaleY(1); }
+  50% { transform: translateY(-6px) scaleY(1.03); }
+}
+
+@keyframes quantumFlicker {
+  0%, 100% { opacity: 1; transform: translateX(0); }
+  25% { opacity: 0.42; transform: translateX(6px); }
+  50% { opacity: 0.9; transform: translateX(-5px); }
+  75% { opacity: 0.5; transform: translateX(3px); }
+}
+
+@keyframes toastSlideIn {
+  0% { transform: translateY(24px) scale(0.92); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.glitch-zero_gravity { animation: floatGravity 2.8s ease-in-out infinite; }
+.glitch-zero_friction { animation: slideFriction 2.2s ease-in-out infinite; }
+.glitch-thermal_freeze { animation: thermalShiver 0.35s linear infinite; }
+.glitch-static_shock { animation: staticZap 1.8s linear infinite; }
+.anim-shake { animation: comicShake 0.45s ease-out; }
+.anim-pop { animation: comicPop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards; }
+.anim-idle { animation: puppetIdle 2.6s ease-in-out infinite; }
+.anim-talk { animation: puppetTalk 0.45s ease-in-out infinite; }
+.anim-quantum { animation: quantumFlicker 0.65s ease-in-out 2; }
+
+/* Easter Egg Toast */
+.ee-toast {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 100;
+  max-width: 360px;
+  background: var(--gold);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 0.9rem 1.15rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  animation: toastSlideIn 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+/* Modal Backdrop */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 860px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-lg);
+  box-shadow: 10px 10px 0 var(--ink);
+  padding: 1.5rem;
+  position: relative;
+}
+
+/* Stepper Pills for 5-Stage Sensei Loop */
+.stage-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.stage-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--ink-muted);
+}
+
+.stage-step.active {
+  background: var(--gold);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.stage-step.done {
+  background: var(--emerald-soft);
+  color: #065f46;
+}
+
+.cast-trio {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  max-width: 100%;
+}
+
+/* Responsive Grids */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 780px) {
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .top-hud {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .page-shell {
+    padding: 0.85rem 0.75rem 2.5rem;
+  }
+
+  .modal-card {
+    padding: 1rem;
+  }
+
+  .ee-toast {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .cast-trio {
+    transform: scale(0.84);
+    transform-origin: center bottom;
+  }
+}

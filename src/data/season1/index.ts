@@ -1,0 +1,22 @@
+import type { EpisodeData } from '../../types/game';
+import { EP01 } from './ep01';
+import { EP02 } from './ep02';
+import { EP03 } from './ep03';
+import { EP04 } from './ep04';
+import { EP05 } from './ep05';
+import { EP06 } from './ep06';
+import { EP07 } from './ep07';
+
+export const SEASON1_EPISODES: EpisodeData[] = [
+  EP01,
+  EP02,
+  EP03,
+  EP04,
+  EP05,
+  EP06,
+  EP07,
+];
+
+export function getEpisodeById(id: number): EpisodeData | undefined {
+  return SEASON1_EPISODES.find((ep) => ep.id === id);
+}
