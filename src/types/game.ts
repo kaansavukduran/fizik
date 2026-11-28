@@ -7,7 +7,14 @@ export type CharacterId =
   | 'sabri'
   | 'termo'
   | 'sakir'
+  | 'amper'
+  | 'girdap'
+  | 'desibel'
+  | 'kont'
+  | 'general'
+  | 'induksiyon'
   | 'baron_shadow'
+  | 'baron_true'
   | 'narrator';
 
 export type Expression =
@@ -26,7 +33,14 @@ export type SceneBg =
   | 'canteen'
   | 'school_rooftop'
   | 'school_yard'
-  | 'satellite_twist';
+  | 'satellite_twist'
+  | 'city_power_grid'
+  | 'flooded_yard'
+  | 'mirror_hall'
+  | 'river_ferry'
+  | 'mecha_factory'
+  | 'space_station'
+  | 'quantum_realm';
 
 export type GlitchType =
   | 'none'
@@ -46,7 +60,11 @@ export type EasterEggId =
   | 'schrodinger_tea'
   | 'spherical_cow'
   | 'super_static'
-  | 'pisi_quantum';
+  | 'pisi_quantum'
+  | 'air_resistance_real'
+  | 'rope_snap'
+  | 'right_hand_cramp'
+  | 'einstein_tongue';
 
 export interface DialogueChoice {
   label: string;
@@ -85,7 +103,31 @@ export type LessonVisualType =
   | 'water_4c'
   | 'electroscope_charge'
   | 'faraday_cage'
-  | 'boss_recap';
+  | 'boss_recap'
+  | 'ohm_circuits'
+  | 'magnet_field'
+  | 'pressure_pascal'
+  | 'buoyancy_archimedes'
+  | 'waves_properties'
+  | 'optics_mirrors'
+  | 'optics_refraction'
+  | 'vectors_river'
+  | 'kinematics_graphs'
+  | 'projectile_motion'
+  | 'momentum_collision'
+  | 'torque_balance'
+  | 'simple_machines'
+  | 'electric_plates'
+  | 'magnetic_right_hand'
+  | 'induction_ac'
+  | 'circular_motion'
+  | 'angular_momentum'
+  | 'kepler_gravity'
+  | 'shm_pendulum'
+  | 'wave_interference'
+  | 'bohr_quarks'
+  | 'photoelectric_relativity'
+  | 'modern_tech';
 
 export interface LessonSlide {
   title: string;

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { X, BookOpen, Award, Lock } from 'lucide-react';
 import type { EasterEggId, SaveState } from '../types/game';
-import { SEASON1_EPISODES } from '../data/season1';
+import { ALL_EPISODES } from '../data/allEpisodes';
 import { EASTER_EGGS } from '../data/curriculum';
 import { audioEngine } from '../engine/audioEngine';
 
@@ -13,6 +13,7 @@ interface CodexModalProps {
 
 export const CodexModal: React.FC<CodexModalProps> = ({ save, onClose, onUnlockEasterEgg }) => {
   const [tab, setTab] = useState<'formulas' | 'eggs'>('formulas');
+  const [seasonFilter, setSeasonFilter] = useState<1 | 2 | 3 | 4>(1);
   const [teaState, setTeaState] = useState<'closed' | 'intact' | 'spilled'>('closed');
 
   const openSchrodingerBox = () => {
@@ -24,6 +25,8 @@ export const CodexModal: React.FC<CodexModalProps> = ({ save, onClose, onUnlockE
     });
   };
 
+  const filteredEpisodes = ALL_EPISODES.filter((ep) => ep.season === seasonFilter);
+
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal-card" onClick={(e) => e.stopPropagation()}>
@@ -32,9 +35,9 @@ export const CodexModal: React.FC<CodexModalProps> = ({ save, onClose, onUnlockE
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
             <span style={{ fontSize: '1.8rem' }}>🐱</span>
             <div>
-              <h2 style={{ fontSize: '1.45rem' }}>Pisi-0’nun Formül &amp; Kavram Kodeksi</h2>
+              <h2 style={{ fontSize: '1.45rem' }}>Pisi-0’nun Formül &amp; Kavram Kodeksi (34 Epizot)</h2>
               <p style={{ fontSize: '0.88rem', color: 'var(--ink-muted)' }}>
-                Geçtiğin tüm TYT/AYT konularının özetleri, Sensei şifreleri ve ÖSYM tuzakları!
+                Tüm TYT (9–10) &amp; AYT (11–12) Fizik formülleri, Sensei şifreleri ve ÖSYM tuzakları!
               </p>
             </div>
           </div>
@@ -43,8 +46,8 @@ export const CodexModal: React.FC<CodexModalProps> = ({ save, onClose, onUnlockE
           </button>
         </div>
 
-        {/* Tabs */}
-        <div style={{ display: 'flex', gap: '0.6rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
+        {/* Main Tabs */}
+        <div style={{ display: 'flex', gap: '0.6rem', marginBottom: '0.85rem', flexWrap: 'wrap' }}>
           <button
             className={`btn btn-sm ${tab === 'formulas' ? 'btn-primary' : ''}`}
             onClick={() => {
@@ -52,7 +55,7 @@ export const CodexModal: React.FC<CodexModalProps> = ({ save, onClose, onUnlockE
               setTab('formulas');
             }}
           >
-            <BookOpen size={15} /> Formüller &amp; Notlar
+            <BookOpen size={15} /> Formüller &amp; Notlar (34 Konu)
           </button>
           <button
             className={`btn btn-sm ${tab === 'eggs' ? 'btn-primary' : ''}`}
@@ -66,8 +69,30 @@ export const CodexModal: React.FC<CodexModalProps> = ({ save, onClose, onUnlockE
         </div>
 
         {tab === 'formulas' && (
-          <div style={{ display: 'grid', gap: '0.9rem' }}>
-            {SEASON1_EPISODES.map((ep) => {
+          <div style={{ display: 'grid', gap: '0.85rem' }}>
+            {/* Season Filter Strip */}
+            <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+              {[
+                { id: 1 as const, label: 'Sezon 1 • TYT 9' },
+                { id: 2 as const, label: 'Sezon 2 • TYT 10' },
+                { id: 3 as const, label: 'Sezon 3 • AYT 11' },
+                { id: 4 as const, label: 'Sezon 4 • AYT 12' },
+              ].map((s) => (
+                <button
+                  key={s.id}
+                  id={`codex-season-${s.id}`}
+                  className={`btn btn-sm ${seasonFilter === s.id ? 'btn-cobalt' : ''}`}
+                  onClick={() => {
+                    audioEngine.playSfx('click');
+                    setSeasonFilter(s.id);
+                  }}
+                >
+                  {s.label}
+                </button>
+              ))}
+            </div>
+
+            {filteredEpisodes.map((ep) => {
               const unlocked = save.freeStudyMode || Boolean(save.completedEpisodes[ep.id]);
               return (
                 <div
@@ -76,7 +101,7 @@ export const CodexModal: React.FC<CodexModalProps> = ({ save, onClose, onUnlockE
                   style={{
                     padding: '1rem',
                     background: unlocked ? '#FFFFFF' : '#F1F5F9',
-                    opacity: unlocked ? 1 : 0.72,
+                    opacity: unlocked ? 1 : 0.75,
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.45rem' }}>

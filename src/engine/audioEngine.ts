@@ -76,7 +76,14 @@ const VOICE_PITCH: Record<CharacterId, { freq: number; wave: OscType }> = {
   sabri: { freq: 490, wave: 'sawtooth' },
   termo: { freq: 260, wave: 'sawtooth' },
   sakir: { freq: 520, wave: 'square' },
+  amper: { freq: 580, wave: 'square' },
+  girdap: { freq: 170, wave: 'sawtooth' },
+  desibel: { freq: 420, wave: 'sawtooth' },
+  kont: { freq: 310, wave: 'triangle' },
+  general: { freq: 155, wave: 'square' },
+  induksiyon: { freq: 390, wave: 'sawtooth' },
   baron_shadow: { freq: 120, wave: 'sawtooth' },
+  baron_true: { freq: 295, wave: 'triangle' },
   narrator: { freq: 290, wave: 'sine' },
 };
 

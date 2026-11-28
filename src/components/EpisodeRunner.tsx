@@ -12,6 +12,45 @@ import { Ep04EnergyRamp } from '../minigames/Ep04EnergyRamp';
 import { Ep05ThermoTea } from '../minigames/Ep05ThermoTea';
 import { Ep06ElectroLab } from '../minigames/Ep06ElectroLab';
 import { Ep07Season1Boss } from '../minigames/Ep07Season1Boss';
+import {
+  Ep08CircuitLab,
+  Ep09MagnetLab,
+  Ep10PressureLab,
+  Ep11BuoyancyLab,
+} from '../minigames/season2/Season2PartA';
+import {
+  Ep12WavesLab,
+  Ep13OpticsMirrors,
+  Ep14OpticsLenses,
+  Ep15TytBoss,
+} from '../minigames/season2/Season2PartB';
+import {
+  Ep16VectorRiver,
+  Ep17AtwoodLab,
+  Ep18ProjectileLab,
+  Ep19MomentumLab,
+  Ep20TorqueLab,
+} from '../minigames/season3/Season3PartA';
+import {
+  Ep21SimpleMachinesLab,
+  Ep22ElectricPlatesLab,
+  Ep23RightHandDojo,
+  Ep24InductionAcLab,
+  Ep25Season3Boss,
+} from '../minigames/season3/Season3PartB';
+import {
+  Ep26CircularLoopLab,
+  Ep27AngularMomLab,
+  Ep28KeplerOrbitLab,
+  Ep29ShmPendulumLab,
+  Ep30WaveInterferenceLab,
+} from '../minigames/season4/Season4PartA';
+import {
+  Ep31AtomQuarkLab,
+  Ep32ModernPhysicsLab,
+  Ep33ModernTechLab,
+  Ep34FinalBoss,
+} from '../minigames/season4/Season4PartB';
 import { audioEngine } from '../engine/audioEngine';
 
 interface EpisodeRunnerProps {
@@ -57,7 +96,8 @@ export const EpisodeRunner: React.FC<EpisodeRunnerProps> = ({
     else if (stage === 'lesson') audioEngine.playMusic('dojo');
     else if (stage === 'minigame') audioEngine.playMusic(episode.isBoss ? 'boss' : 'lab');
     else if (stage === 'battle') audioEngine.playMusic('boss');
-    else if (stage === 'outro') audioEngine.playMusic(episode.id === 7 ? 'twist' : 'school');
+    else if (stage === 'outro')
+      audioEngine.playMusic(episode.id === 7 || episode.id === 15 || episode.id === 34 ? 'twist' : 'school');
     else if (stage === 'victory') audioEngine.playMusic('menu');
   }, [stage, episode.musicTheme, episode.isBoss, episode.id]);
 
@@ -102,7 +142,34 @@ export const EpisodeRunner: React.FC<EpisodeRunnerProps> = ({
       case 4: return <Ep04EnergyRamp {...props} />;
       case 5: return <Ep05ThermoTea {...props} />;
       case 6: return <Ep06ElectroLab {...props} />;
-      default: return <Ep07Season1Boss {...props} />;
+      case 7: return <Ep07Season1Boss {...props} />;
+      case 8: return <Ep08CircuitLab {...props} />;
+      case 9: return <Ep09MagnetLab {...props} />;
+      case 10: return <Ep10PressureLab {...props} />;
+      case 11: return <Ep11BuoyancyLab {...props} />;
+      case 12: return <Ep12WavesLab {...props} />;
+      case 13: return <Ep13OpticsMirrors {...props} />;
+      case 14: return <Ep14OpticsLenses {...props} />;
+      case 15: return <Ep15TytBoss {...props} />;
+      case 16: return <Ep16VectorRiver {...props} />;
+      case 17: return <Ep17AtwoodLab {...props} />;
+      case 18: return <Ep18ProjectileLab {...props} />;
+      case 19: return <Ep19MomentumLab {...props} />;
+      case 20: return <Ep20TorqueLab {...props} />;
+      case 21: return <Ep21SimpleMachinesLab {...props} />;
+      case 22: return <Ep22ElectricPlatesLab {...props} />;
+      case 23: return <Ep23RightHandDojo {...props} />;
+      case 24: return <Ep24InductionAcLab {...props} />;
+      case 25: return <Ep25Season3Boss {...props} />;
+      case 26: return <Ep26CircularLoopLab {...props} />;
+      case 27: return <Ep27AngularMomLab {...props} />;
+      case 28: return <Ep28KeplerOrbitLab {...props} />;
+      case 29: return <Ep29ShmPendulumLab {...props} />;
+      case 30: return <Ep30WaveInterferenceLab {...props} />;
+      case 31: return <Ep31AtomQuarkLab {...props} />;
+      case 32: return <Ep32ModernPhysicsLab {...props} />;
+      case 33: return <Ep33ModernTechLab {...props} />;
+      default: return <Ep34FinalBoss {...props} />;
     }
   };
 

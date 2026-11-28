@@ -10,7 +10,7 @@ import {
 } from './engine/saveSystem';
 import { audioEngine } from './engine/audioEngine';
 import { EASTER_EGGS } from './data/curriculum';
-import { getEpisodeById } from './data/season1';
+import { getAnyEpisodeById } from './data/allEpisodes';
 import { TitleScreen } from './components/TitleScreen';
 import { WorldMap } from './components/WorldMap';
 import { EpisodeRunner } from './components/EpisodeRunner';
@@ -65,7 +65,7 @@ export const App: React.FC = () => {
     );
   };
 
-  const activeEpisode = activeEpisodeId !== null ? getEpisodeById(activeEpisodeId) : undefined;
+  const activeEpisode = activeEpisodeId !== null ? getAnyEpisodeById(activeEpisodeId) : undefined;
   const eggDef = toastEgg ? EASTER_EGGS.find((e) => e.id === toastEgg) : undefined;
 
   return (

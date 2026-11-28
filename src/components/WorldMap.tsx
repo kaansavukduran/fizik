@@ -21,14 +21,12 @@ export const WorldMap: React.FC<WorldMapProps> = ({
   onPickBuff,
 }) => {
   const [activeSeason, setActiveSeason] = useState<1 | 2 | 3 | 4>(1);
-  const [teaserMsg, setTeaserMsg] = useState<string | null>(null);
 
   const seasonMeta = SEASONS.find((s) => s.id === activeSeason)!;
   const seasonEpisodes = CURRICULUM_EPISODES.filter((ep) => ep.season === activeSeason);
 
-  const s1Completed = CURRICULUM_EPISODES.filter(
-    (ep) => ep.season === 1 && Boolean(save.completedEpisodes[ep.id])
-  ).length;
+  const tytDone = CURRICULUM_EPISODES.filter((ep) => ep.season <= 2 && Boolean(save.completedEpisodes[ep.id])).length;
+  const aytDone = CURRICULUM_EPISODES.filter((ep) => ep.season >= 3 && Boolean(save.completedEpisodes[ep.id])).length;
   const totalStars = Object.values(save.completedEpisodes).reduce((sum, c) => sum + c.stars, 0);
 
   const isEpisodeUnlocked = (epId: number): boolean => {
@@ -43,10 +41,11 @@ export const WorldMap: React.FC<WorldMapProps> = ({
       <section className="comic-panel-warm" style={{ padding: '1.15rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.25rem' }}>
-              <span className="tag tag-cobalt">KRONOLOJİK YKS HARİTASI</span>
-              <span className="tag tag-gold">⭐ {totalStars} / 21 Yıldız (Sezon 1)</span>
-              <span className="tag tag-emerald">Sezon 1: {s1Completed} / 7 Tamam</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap', marginBottom: '0.25rem' }}>
+              <span className="tag tag-cobalt">TÜM YKS MÜFREDATI (34 EPİZOT)</span>
+              <span className="tag tag-gold">⭐ {totalStars} / 102 Yıldız</span>
+              <span className="tag tag-emerald">TYT: {tytDone}/15</span>
+              <span className="tag tag-tangerine">AYT: {aytDone}/19</span>
             </div>
             <h1 style={{ fontSize: '1.6rem' }}>
               Hoş geldin {save.playerName}! Hangi fizik yasasını onarıyoruz?
@@ -61,10 +60,10 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                 audioEngine.playSfx('confirm');
                 onToggleFreeStudy();
               }}
-              title="Hikaye kilidini açarak Sezon 1’deki tüm konulara anında eriş"
+              title="Hikaye kilidini açarak tüm 34 TYT & AYT konusuna anında eriş"
             >
               {save.freeStudyMode ? <Unlock size={15} /> : <Lock size={15} />}
-              Serbest Çalışma: {save.freeStudyMode ? 'AÇIK' : 'KAPALI'}
+              Serbest Çalışma (34 Konu): {save.freeStudyMode ? 'AÇIK' : 'KAPALI'}
             </button>
 
             <button
@@ -129,10 +128,12 @@ export const WorldMap: React.FC<WorldMapProps> = ({
         </div>
       </section>
 
-      {/* 4 Season Tabs (TYT 9 → TYT 10 → AYT 11 → AYT 12) */}
+      {/* 4 Season Tabs (TYT 9 → TYT 10 → AYT 11 → AYT 12 — ALL PLAYABLE!) */}
       <nav style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '0.65rem' }}>
         {SEASONS.map((s) => {
           const active = activeSeason === s.id;
+          const sEps = CURRICULUM_EPISODES.filter((e) => e.season === s.id);
+          const sDone = sEps.filter((e) => Boolean(save.completedEpisodes[e.id])).length;
           return (
             <button
               key={s.id}
@@ -141,7 +142,6 @@ export const WorldMap: React.FC<WorldMapProps> = ({
               onClick={() => {
                 audioEngine.playSfx('click');
                 setActiveSeason(s.id);
-                setTeaserMsg(null);
               }}
               style={{
                 flexDirection: 'column',
@@ -155,7 +155,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
               <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
                 <span className="tag tag-gold">{s.exam} • {s.grade}</span>
                 <span style={{ fontSize: '0.78rem', fontWeight: 800 }}>
-                  {s.id === 1 ? 'OYNANABİLİR ✓' : `FAZ ${s.id} YOL HARİTASI`}
+                  {sDone}/{sEps.length} ✓
                 </span>
               </div>
               <div style={{ fontSize: '0.96rem', marginTop: '0.35rem' }}>{s.title}</div>
@@ -186,17 +186,11 @@ export const WorldMap: React.FC<WorldMapProps> = ({
         </div>
       </section>
 
-      {teaserMsg && (
-        <div className="comic-panel" style={{ padding: '0.85rem 1.1rem', background: '#FEF9C3', fontWeight: 700 }}>
-          🥋 {teaserMsg}
-        </div>
-      )}
-
       {/* Episode Nodes Grid */}
       <section className="grid-2">
         {seasonEpisodes.map((ep) => {
           const completion = save.completedEpisodes[ep.id];
-          const unlocked = ep.playable && isEpisodeUnlocked(ep.id);
+          const unlocked = isEpisodeUnlocked(ep.id);
 
           return (
             <article
@@ -204,14 +198,8 @@ export const WorldMap: React.FC<WorldMapProps> = ({
               className="comic-panel"
               style={{
                 padding: '1.1rem',
-                background: ep.isBoss
-                  ? '#FFF1F2'
-                  : completion
-                    ? '#F0FDF4'
-                    : ep.playable
-                      ? '#FFFFFF'
-                      : '#F8FAFC',
-                opacity: ep.playable ? (unlocked ? 1 : 0.78) : 0.85,
+                background: ep.isBoss ? '#FFF1F2' : completion ? '#F0FDF4' : '#FFFFFF',
+                opacity: unlocked ? 1 : 0.78,
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
@@ -220,7 +208,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
             >
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', marginBottom: '0.45rem' }}>
-                  <span className={`tag ${ep.isBoss ? 'tag-crimson' : ep.playable ? 'tag-cobalt' : ''}`}>
+                  <span className={`tag ${ep.isBoss ? 'tag-crimson' : 'tag-cobalt'}`}>
                     {ep.code} • {ep.yksTopic}
                   </span>
                   {completion ? (
@@ -234,8 +222,6 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                         />
                       ))}
                     </div>
-                  ) : !ep.playable ? (
-                    <span className="tag">YAKINDA (FAZ {ep.season})</span>
                   ) : !unlocked ? (
                     <span className="tag"><Lock size={12} /> Kilitli</span>
                   ) : (
@@ -248,39 +234,24 @@ export const WorldMap: React.FC<WorldMapProps> = ({
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                {ep.playable ? (
-                  <button
-                    id={`play-ep-${ep.id}`}
-                    className={`btn btn-sm ${ep.isBoss ? 'btn-crimson' : completion ? 'btn-emerald' : 'btn-primary'}`}
-                    disabled={!unlocked}
-                    onClick={() => {
-                      audioEngine.playSfx('confirm');
-                      onSelectEpisode(ep.id);
-                    }}
-                  >
-                    {unlocked ? <Play size={15} /> : <Lock size={15} />}
-                    {!unlocked
-                      ? 'Önceki Bölümü Bitir'
-                      : completion
-                        ? 'Tekrar Oyna'
-                        : ep.isBoss
-                          ? 'BOSS SAVAŞINA GİR!'
-                          : 'Bölümü Başlat'}
-                  </button>
-                ) : (
-                  <button
-                    className="btn btn-sm"
-                    onClick={() => {
-                      audioEngine.playSfx('meow');
-                      setTeaserMsg(
-                        ep.teaserQuote ??
-                          `Sensei: "${ep.yksTopic} konusu Faz ${ep.season} güncellemesinde 2D simülasyonuyla birlikte geliyor! Şimdilik Sezon 1’i %100 yap!"`
-                      );
-                    }}
-                  >
-                    👀 Sensei İpucu Al
-                  </button>
-                )}
+                <button
+                  id={`play-ep-${ep.id}`}
+                  className={`btn btn-sm ${ep.isBoss ? 'btn-crimson' : completion ? 'btn-emerald' : 'btn-primary'}`}
+                  disabled={!unlocked}
+                  onClick={() => {
+                    audioEngine.playSfx('confirm');
+                    onSelectEpisode(ep.id);
+                  }}
+                >
+                  {unlocked ? <Play size={15} /> : <Lock size={15} />}
+                  {!unlocked
+                    ? 'Önceki Bölümü Bitir (veya Serbest Çalışma Aç)'
+                    : completion
+                      ? 'Tekrar Oyna'
+                      : ep.isBoss
+                        ? 'BOSS SAVAŞINA GİR!'
+                        : 'Bölümü Başlat'}
+                </button>
               </div>
             </article>
           );

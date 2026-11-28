@@ -364,17 +364,144 @@ export const CharacterSprite: React.FC<CharacterSpriteProps> = ({
           </g>
         )}
 
+        {/* AMPER AJANI — Season 2 Electric Villain */}
+        {character === 'amper' && (
+          <g>
+            <path d="M32 154 Q38 110 80 110 Q122 110 128 154 Z" fill="#EAB308" stroke="#18181B" strokeWidth="4" />
+            <text x="80" y="138" textAnchor="middle" fontSize="13" fontWeight="900" fill="#18181B" fontFamily="monospace">V=IR</text>
+            {/* Plug Prongs on Helmet */}
+            <rect x="60" y="14" width="9" height="24" rx="2" fill="#94A3B8" stroke="#18181B" strokeWidth="3" />
+            <rect x="91" y="14" width="9" height="24" rx="2" fill="#94A3B8" stroke="#18181B" strokeWidth="3" />
+            <path d="M44 74 Q44 32 80 32 Q116 32 116 74 Z" fill="#18181B" stroke="#18181B" strokeWidth="4" />
+            <circle cx="80" cy="78" r="31" fill="#FDE1C3" stroke="#18181B" strokeWidth="4" />
+            <rect x="50" y="64" width="60" height="16" rx="6" fill="#FACC15" stroke="#18181B" strokeWidth="3" />
+            {renderEyes(expression, 72)}
+            {renderMouth(expression === 'normal' ? 'smug' : expression, 96)}
+          </g>
+        )}
+
+        {/* GİRDAP KAPTANI — Pressure & Buoyancy Pirate */}
+        {character === 'girdap' && (
+          <g>
+            <path d="M28 154 Q36 108 80 108 Q124 108 132 154 Z" fill="#0369A1" stroke="#18181B" strokeWidth="4" />
+            <path d="M62 110 L80 144 L98 110" fill="#FACC15" stroke="#18181B" strokeWidth="3" />
+            <circle cx="80" cy="78" r="32" fill="#F5C79C" stroke="#18181B" strokeWidth="4" />
+            {/* Pirate Hat */}
+            <path d="M30 56 Q80 16 130 56 L116 62 L44 62 Z" fill="#0F172A" stroke="#18181B" strokeWidth="3.5" />
+            <text x="80" y="48" textAnchor="middle" fontSize="11" fontWeight="900" fill="#FACC15">⚓ P=hdg</text>
+            {/* Eyepatch */}
+            <line x1="48" y1="68" x2="112" y2="76" stroke="#18181B" strokeWidth="3" />
+            <circle cx="64" cy="72" r="10" fill="#18181B" />
+            <circle cx="96" cy="74" r="5" fill="#18181B" />
+            {/* Sea Beard */}
+            <path d="M52 94 Q80 118 108 94 Q92 98 80 96 Q68 98 52 94 Z" fill="#1E293B" stroke="#18181B" strokeWidth="3" />
+          </g>
+        )}
+
+        {/* DJ DESİBEL — Waves & Resonance Villain */}
+        {character === 'desibel' && (
+          <g>
+            <path d="M32 154 Q38 110 80 110 Q122 110 128 154 Z" fill="#DB2777" stroke="#18181B" strokeWidth="4" />
+            <path d="M52 132 Q66 120 80 132 T108 132" fill="none" stroke="#FACC15" strokeWidth="4" />
+            {/* Giant Headphones */}
+            <path d="M40 72 Q40 24 80 24 Q120 24 120 72" fill="none" stroke="#18181B" strokeWidth="8" />
+            <rect x="30" y="56" width="16" height="34" rx="6" fill="#38BDF8" stroke="#18181B" strokeWidth="3.5" />
+            <rect x="114" y="56" width="16" height="34" rx="6" fill="#38BDF8" stroke="#18181B" strokeWidth="3.5" />
+            <circle cx="80" cy="76" r="32" fill="#FDE1C3" stroke="#18181B" strokeWidth="4" />
+            {/* Equalizer Shades */}
+            <rect x="49" y="62" width="62" height="19" rx="4" fill="#18181B" stroke="#FACC15" strokeWidth="2.5" />
+            <rect x="56" y="67" width="8" height="10" fill="#10B981" />
+            <rect x="68" y="65" width="8" height="12" fill="#FACC15" />
+            <rect x="82" y="68" width="8" height="9" fill="#E11D48" />
+            <rect x="94" y="66" width="8" height="11" fill="#38BDF8" />
+            {renderMouth(expression === 'normal' ? 'happy' : expression, 95)}
+          </g>
+        )}
+
+        {/* KONT KIRILIM — Optics Illusionist (TYT Final Boss) */}
+        {character === 'kont' && (
+          <g>
+            {/* Prism Rainbow Collar Cape */}
+            <polygon points="22,154 44,104 116,104 138,154" fill="#0F766E" stroke="#18181B" strokeWidth="4" />
+            <polygon points="56,112 80,148 104,112" fill="#FACC15" stroke="#18181B" strokeWidth="3" />
+            {/* Prism Top Hat */}
+            <polygon points="48,48 80,10 112,48" fill="#E0F2FE" stroke="#18181B" strokeWidth="3.5" />
+            <line x1="20" y1="36" x2="62" y2="36" stroke="#FFFFFF" strokeWidth="4" />
+            <line x1="98" y1="30" x2="140" y2="22" stroke="#E11D48" strokeWidth="3" />
+            <line x1="98" y1="36" x2="140" y2="36" stroke="#10B981" strokeWidth="3" />
+            <line x1="98" y1="42" x2="140" y2="50" stroke="#2563EB" strokeWidth="3" />
+            <circle cx="80" cy="76" r="32" fill="#FDE1C3" stroke="#18181B" strokeWidth="4" />
+            {renderEyes(expression === 'normal' ? 'smug' : expression, 73)}
+            {/* Monocle */}
+            <circle cx="96" cy="73" r="12" fill="rgba(56,189,248,0.4)" stroke="#FACC15" strokeWidth="3" />
+            {renderMouth(expression === 'normal' ? 'smug' : expression, 94)}
+          </g>
+        )}
+
+        {/* GENERAL VEKTÖR — AYT 11 Mechanics Commander */}
+        {character === 'general' && (
+          <g>
+            <path d="M28 154 Q34 108 80 108 Q126 108 132 154 Z" fill="#991B1B" stroke="#18181B" strokeWidth="4" />
+            <rect x="44" y="122" width="22" height="10" fill="#FACC15" stroke="#18181B" strokeWidth="2" />
+            <rect x="94" y="122" width="22" height="10" fill="#FACC15" stroke="#18181B" strokeWidth="2" />
+            <text x="80" y="144" textAnchor="middle" fontSize="12" fontWeight="900" fill="#FEF08A">↗ VEKTÖR</text>
+            <circle cx="80" cy="76" r="32" fill="#F5C79C" stroke="#18181B" strokeWidth="4" />
+            {/* Military Beret */}
+            <path d="M40 58 Q46 28 92 30 Q126 32 120 56 Z" fill="#14532D" stroke="#18181B" strokeWidth="3.5" />
+            <text x="88" y="47" textAnchor="middle" fontSize="13" fontWeight="900" fill="#FACC15">↗</text>
+            {renderEyes(expression === 'normal' ? 'angry' : expression, 72)}
+            <path d="M58 92 L102 92" stroke="#18181B" strokeWidth="5" strokeLinecap="round" />
+          </g>
+        )}
+
+        {/* DR. İNDÜKSİYON — AYT 11 Electromagnetism Lord */}
+        {character === 'induksiyon' && (
+          <g>
+            {/* Copper Coil Shoulders */}
+            <rect x="20" y="110" width="24" height="34" rx="5" fill="#EA580C" stroke="#18181B" strokeWidth="3" />
+            <rect x="116" y="110" width="24" height="34" rx="5" fill="#EA580C" stroke="#18181B" strokeWidth="3" />
+            <path d="M36 154 Q40 108 80 108 Q120 108 124 154 Z" fill="#1D4ED8" stroke="#18181B" strokeWidth="4" />
+            <text x="80" y="138" textAnchor="middle" fontSize="11" fontWeight="900" fill="#FEF08A">⊗ ⊙ B·I·L</text>
+            {/* Horseshoe Magnet Crown */}
+            <path d="M56 48 V22 Q80 6 104 22 V48" fill="none" stroke="#E11D48" strokeWidth="9" />
+            <circle cx="80" cy="76" r="32" fill="#FDE1C3" stroke="#18181B" strokeWidth="4" />
+            {renderEyes(expression === 'normal' ? 'smug' : expression, 73)}
+            {renderMouth(expression === 'normal' ? 'smug' : expression, 95)}
+          </g>
+        )}
+
         {/* BARON ENTROPİ — Mysterious Silhouette */}
         {character === 'baron_shadow' && (
           <g>
             <path d="M24 154 Q34 94 80 94 Q126 94 136 154 Z" fill="#0F172A" stroke="#18181B" strokeWidth="4" />
             <path d="M42 98 Q40 24 80 22 Q120 24 118 98 Z" fill="#1E293B" stroke="#18181B" strokeWidth="4" />
-            {/* Glowing yellow eyes */}
             <polygon points="56,64 72,70 58,74" fill="#FACC15" />
             <polygon points="104,64 88,70 102,74" fill="#FACC15" />
             <text x="80" y="132" textAnchor="middle" fontSize="14" fontWeight="900" fill="#FACC15" fontFamily="monospace">
               ΔS → ∞
             </text>
+          </g>
+        )}
+
+        {/* BARON ENTROPİ (UNMASKED — FUTURE 2046 VERSION OF PLAYER!) */}
+        {character === 'baron_true' && (
+          <g>
+            <path d="M28 154 Q36 106 80 106 Q124 106 132 154 Z" fill="#1E293B" stroke="#18181B" strokeWidth="4" />
+            <path d="M58 110 L80 144 L102 110" fill="#E11D48" stroke="#18181B" strokeWidth="3" />
+            <text x="80" y="140" textAnchor="middle" fontSize="10" fontWeight="900" fill="#FEF08A">2046</text>
+            <circle cx="80" cy="74" r="34" fill="#FDE1C3" stroke="#18181B" strokeWidth="4" />
+            {/* Older messy hair with silver streak */}
+            <path
+              d="M44 68 Q42 28 78 26 Q116 26 117 66 Q104 46 92 48 Q84 36 74 48 Q58 40 44 68 Z"
+              fill="#27272A"
+              stroke="#18181B"
+              strokeWidth="3.5"
+            />
+            <path d="M74 30 Q84 34 88 46" stroke="#E2E8F0" strokeWidth="5" fill="none" strokeLinecap="round" />
+            {/* Broken Futuristic Monocle */}
+            <rect x="85" y="60" width="22" height="16" rx="4" fill="rgba(250,204,21,0.45)" stroke="#18181B" strokeWidth="2.5" />
+            {renderEyes(expression, 70)}
+            {renderMouth(expression, 92)}
           </g>
         )}
       </svg>

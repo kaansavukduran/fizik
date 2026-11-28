@@ -169,7 +169,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                     onStart();
                   }}
                 >
-                  <Play size={22} /> {completedCount > 0 ? `Maceraya Devam Et (${completedCount}/7)` : 'Sezon 1’e Başla!'}
+                  <Play size={22} /> {completedCount > 0 ? `Maceraya Devam Et (${completedCount}/34)` : 'Maceraya Başla (34 Epizot)!'}
                 </button>
                 <button className="btn btn-lg" onClick={onOpenCodex}>
                   <BookOpen size={20} /> Pisi-0 Kodeksi
@@ -225,18 +225,18 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         </div>
 
         <div className="comic-panel-warm" style={{ padding: '1.1rem' }}>
-          <span className="tag tag-tangerine" style={{ marginBottom: '0.45rem' }}>60 FPS 2D SİMÜLASYONLAR</span>
+          <span className="tag tag-tangerine" style={{ marginBottom: '0.45rem' }}>34 BENZERSİZ 2D DENEY</span>
           <h2 style={{ fontSize: '1.15rem', marginBottom: '0.3rem' }}>Ezber Yok, Dokunarak Öğren!</h2>
           <p style={{ fontSize: '0.92rem', color: 'var(--ink-muted)' }}>
-            KISA MUZ gümrüğü, özkütle akvaryumu, canlı v–t grafikli koridor sörfü, enerji parkuru, bimetal kilit ve Faraday kafesi!
+            KISA MUZ, v–t grafiği, devreler, optik lazerler, eğik atış, tork, Sağ El Dojosu, Kepler, Young girişimi ve fotoelektrik!
           </p>
         </div>
 
         <div className="comic-panel-warm" style={{ padding: '1.1rem' }}>
-          <span className="tag tag-emerald" style={{ marginBottom: '0.45rem' }}>34 EPİZOTLUK YKS YOLU</span>
-          <h2 style={{ fontSize: '1.15rem', marginBottom: '0.3rem' }}>Önce Tüm TYT, Sonra AYT!</h2>
+          <span className="tag tag-emerald" style={{ marginBottom: '0.45rem' }}>TÜM TYT + AYT %100 HAZIR</span>
+          <h2 style={{ fontSize: '1.15rem', marginBottom: '0.3rem' }}>4 Sezon &amp; 3 Büyük Plot Twist!</h2>
           <p style={{ fontSize: '0.92rem', color: 'var(--ink-muted)' }}>
-            Sezon 1 (TYT 9. Sınıf — 7 Epizot + Boss 1 &amp; Twist 1) tamamen oynanabilir! Sezon 2–4 tam kronolojik haritada seni bekliyor.
+            9, 10, 11 ve 12. sınıfın tamamı sıfırdan zirveye eksiksiz oynanabilir! Baron Entropi’nin maskesini düşür ve evreni kurtar!
           </p>
         </div>
       </section>

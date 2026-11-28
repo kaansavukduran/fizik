@@ -263,6 +263,128 @@ export const Stage2D: React.FC<Stage2DProps> = ({
           </g>
         )}
 
+        {bg === 'city_power_grid' && (
+          <g>
+            <rect width="900" height="225" fill="#0F172A" />
+            <rect x="0" y="225" width="900" height="75" fill="#334155" stroke="#18181B" strokeWidth="4" />
+            {/* City buildings */}
+            {[40, 140, 260, 620, 740].map((x, idx) => (
+              <rect key={x} x={x} y={95 + (idx % 2) * 30} width="85" height={130 - (idx % 2) * 30} fill="#1E293B" stroke="#18181B" strokeWidth="3" />
+            ))}
+            {/* High-voltage Pylon */}
+            <polygon points="410,225 450,40 490,225" fill="none" stroke="#94A3B8" strokeWidth="5" />
+            <line x1="365" y1="90" x2="535" y2="90" stroke="#94A3B8" strokeWidth="5" />
+            <line x1="385" y1="140" x2="515" y2="140" stroke="#94A3B8" strokeWidth="4" />
+            <path d="M365 90 Q240 130 80 110 M535 90 Q680 130 860 110" fill="none" stroke="#FACC15" strokeWidth="3" />
+            <text x="450" y="54" textAnchor="middle" fill="#FEF08A" fontSize="15" fontWeight="900" fontFamily="monospace">
+              ⚡ ŞEHİR TRAFO ŞEBEKESİ: V = I · R ⚡
+            </text>
+          </g>
+        )}
+
+        {bg === 'flooded_yard' && (
+          <g>
+            <rect width="900" height="160" fill="#7DD3FC" />
+            <rect x="0" y="160" width="900" height="140" fill="#0284C7" stroke="#18181B" strokeWidth="4" />
+            <path d="M0 160 Q60 146 120 160 T240 160 T360 160 T480 160 T600 160 T720 160 T840 160 T900 160" fill="none" stroke="#FFFFFF" strokeWidth="4" />
+            {/* Flying Roof & Submarine */}
+            <polygon points="290,74 450,36 610,74" fill="#DC2626" stroke="#18181B" strokeWidth="4" />
+            <text x="450" y="66" textAnchor="middle" fill="#FEF08A" fontSize="13" fontWeight="900">BERNOULLİ UÇAN ÇATI!</text>
+            <ellipse cx="450" cy="230" rx="110" ry="30" fill="#FACC15" stroke="#18181B" strokeWidth="4" />
+            <rect x="435" y="182" width="30" height="26" fill="#FACC15" stroke="#18181B" strokeWidth="3.5" />
+            <circle cx="415" cy="230" r="10" fill="#38BDF8" stroke="#18181B" strokeWidth="2.5" />
+            <circle cx="450" cy="230" r="10" fill="#38BDF8" stroke="#18181B" strokeWidth="2.5" />
+            <circle cx="485" cy="230" r="10" fill="#38BDF8" stroke="#18181B" strokeWidth="2.5" />
+          </g>
+        )}
+
+        {bg === 'mirror_hall' && (
+          <g>
+            <rect width="900" height="300" fill="#134E4A" />
+            {[80, 260, 440, 620, 760].map((x) => (
+              <rect key={x} x={x} y="30" width="88" height="200" rx="8" fill="rgba(224,242,254,0.28)" stroke="#5EEAD4" strokeWidth="4" />
+            ))}
+            {/* Rainbow Laser Beams */}
+            <line x1="0" y1="90" x2="450" y2="150" stroke="#FFFFFF" strokeWidth="5" />
+            <line x1="450" y1="150" x2="900" y2="70" stroke="#F43F5E" strokeWidth="4" />
+            <line x1="450" y1="150" x2="900" y2="145" stroke="#10B981" strokeWidth="4" />
+            <line x1="450" y1="150" x2="900" y2="220" stroke="#38BDF8" strokeWidth="4" />
+            <polygon points="415,180 450,115 485,180" fill="rgba(255,255,255,0.45)" stroke="#FACC15" strokeWidth="3.5" />
+            <rect x="0" y="232" width="900" height="68" fill="#0F172A" stroke="#18181B" strokeWidth="4" />
+          </g>
+        )}
+
+        {bg === 'river_ferry' && (
+          <g>
+            <rect width="900" height="100" fill="#BAE6FD" />
+            <rect x="0" y="100" width="900" height="145" fill="#0284C7" stroke="#18181B" strokeWidth="4" />
+            <rect x="0" y="245" width="900" height="55" fill="#16A34A" stroke="#18181B" strokeWidth="4" />
+            {/* River Current Vector Arrows */}
+            {[120, 340, 560, 760].map((x) => (
+              <g key={x} stroke="#FEF08A" strokeWidth="4">
+                <line x1={x} y1="172" x2={x + 70} y2="172" />
+                <polygon points={`${x + 70},164 ${x + 86},172 ${x + 70},180`} fill="#FEF08A" stroke="none" />
+              </g>
+            ))}
+            <text x="450" y="142" textAnchor="middle" fill="#FFFFFF" fontSize="14" fontWeight="900" fontFamily="monospace">
+              V_akıntı →   |   AYT GERÇEK FİZİK MOTORU AKTİF!
+            </text>
+          </g>
+        )}
+
+        {bg === 'mecha_factory' && (
+          <g>
+            <rect width="900" height="225" fill="#292524" />
+            <rect x="0" y="225" width="900" height="75" fill="#44403C" stroke="#18181B" strokeWidth="4" />
+            {/* Giant Gears */}
+            <circle cx="170" cy="110" r="65" fill="none" stroke="#F59E0B" strokeWidth="14" strokeDasharray="16 10" />
+            <circle cx="730" cy="110" r="65" fill="none" stroke="#38BDF8" strokeWidth="14" strokeDasharray="16 10" />
+            {/* Tesla Coil Center */}
+            <rect x="425" y="75" width="50" height="150" fill="#B45309" stroke="#18181B" strokeWidth="4" />
+            <circle cx="450" cy="60" r="24" fill="#E2E8F0" stroke="#18181B" strokeWidth="4" />
+            <path d="M474 60 L540 35 L525 70 L610 40" fill="none" stroke="#38BDF8" strokeWidth="4" />
+            <path d="M426 60 L360 35 L375 70 L290 40" fill="none" stroke="#FACC15" strokeWidth="4" />
+          </g>
+        )}
+
+        {bg === 'space_station' && (
+          <g>
+            <rect width="900" height="300" fill="#020617" />
+            {[60, 140, 230, 390, 520, 640, 780, 850].map((x, i) => (
+              <circle key={x} cx={x} cy={22 + ((i * 47) % 160)} r={i % 2 === 0 ? 2.5 : 1.5} fill="#FEF08A" />
+            ))}
+            {/* Elliptical Kepler Orbit */}
+            <ellipse cx="450" cy="130" rx="280" ry="72" fill="none" stroke="#38BDF8" strokeWidth="3" strokeDasharray="8 6" />
+            <circle cx="340" cy="130" r="32" fill="#FACC15" stroke="#EA580C" strokeWidth="4" />
+            <circle cx="725" cy="130" r="16" fill="#2563EB" stroke="#93C5FD" strokeWidth="3" />
+            <rect x="0" y="238" width="900" height="62" fill="#1E293B" stroke="#38BDF8" strokeWidth="3" />
+          </g>
+        )}
+
+        {bg === 'quantum_realm' && (
+          <g>
+            <rect width="900" height="300" fill="#090D16" />
+            {/* Young Interference Glow Stripes */}
+            {[90, 170, 250, 330, 410, 490, 570, 650, 730, 810].map((x, idx) => (
+              <rect
+                key={x}
+                x={x}
+                y="0"
+                width="34"
+                height="300"
+                fill={idx % 2 === 0 ? 'rgba(56,189,248,0.16)' : 'rgba(250,204,21,0.13)'}
+              />
+            ))}
+            {/* Glowing Atom Orbits */}
+            <ellipse cx="450" cy="148" rx="180" ry="48" fill="none" stroke="#F43F5E" strokeWidth="3" transform="rotate(-18 450 148)" />
+            <ellipse cx="450" cy="148" rx="180" ry="48" fill="none" stroke="#38BDF8" strokeWidth="3" transform="rotate(18 450 148)" />
+            <text x="450" y="68" textAnchor="middle" fill="#FEF08A" fontSize="15" fontWeight="900" fontFamily="monospace">
+              E = m·c²  |  E_foton = h·f  |  KUANTUM ÇEKİRDEĞİ
+            </text>
+            <rect x="0" y="242" width="900" height="58" fill="#162338" stroke="#FACC15" strokeWidth="3" />
+          </g>
+        )}
+
         {/* Glitch Overlays */}
         {glitch === 'zero_gravity' && (
           <g opacity="0.9">
